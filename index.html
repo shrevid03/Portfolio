@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Italiana&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <meta name="description" content="Shreya Vidyadhar Keshatti, ML engineer. I build AI that listens to how India actually talks, and then I try to break it.">
 <style>
-/* Layout: black stage, one red light. Loader -> full-bleed hero with live voice wave -> red marquee -> lab -> pinned horizontal timeline -> mistakes -> twin -> photo wall -> giant contact. Committed single dark look. */
+/* Layout: black stage, one red light. Loader -> full-bleed hero with live voice wave -> lab -> pinned horizontal timeline -> mistakes -> twin -> photo wall -> giant contact. Committed single dark look. */
 :root{
   --bg:#050303; --panel:rgba(14,8,7,.72); --line:#261d1b; --ink:#f3ede8; --muted:#958a85;
   --red:#ff2a1a; --red-deep:#a80d06; --ok:#6fe0a0;
@@ -253,12 +253,6 @@ section{position:relative;padding-block:clamp(80px,12vw,160px)}
 .hog .hoglink{position:absolute;inset:0;z-index:4;cursor:pointer}
 .hog .hogcta{position:absolute;right:14px;bottom:10px;z-index:3;padding:8px 12px;border-radius:999px;background:rgba(10,4,4,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;transition:background .3s,transform .3s;pointer-events:none}
 .hog:hover .hogcta{background:var(--red);transform:translateY(-2px)}
-/* marquee */
-.marquee{background:var(--red);color:#000;overflow:hidden;padding-block:18px;transform:rotate(-2deg) scale(1.04);margin-block:24px}
-.marquee.alt{background:transparent;color:var(--ink);border-block:1px solid var(--line);transform:rotate(1.5deg) scale(1.04);margin-top:-12px}
-.mq{display:flex;width:max-content;font:400 clamp(34px,5vw,72px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;will-change:transform}
-.mq span{padding-right:.6em}
-.mq .o{-webkit-text-stroke:1.5px currentColor;color:transparent}
 
 /* lab */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin:40px 0 24px}
@@ -431,7 +425,7 @@ footer{position:relative;overflow:hidden;padding-block:clamp(80px,12vw,160px) 48
     <span class="tag"><b><i></i>1st place</b><em>ABV-IIITM sports tournament</em></span>
   </div>
   <div class="wrap">
-    <div class="tags"><div><span class="br">[001]</span><b>ML engineer<br>&amp; AI researcher</b></div><div><span class="br">[002]</span><p>I build AI that listens to how India actually talks, and then I try to break it.</p></div></div>
+    <div class="tags"><div><span class="br">[001]</span><b>ML engineer<br>&amp; AI researcher</b></div></div>
     <h1 aria-label="Shreya, out loud."><span class="line rough" data-split>Shreya,</span><span class="line r"><span data-split>out</span> <span class="inl eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <span data-split>loud.</span></span></h1>
     <div class="row">
       <div class="intro">
@@ -448,8 +442,6 @@ footer{position:relative;overflow:hidden;padding-block:clamp(80px,12vw,160px) 48
   <div class="chev" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
-<div class="marquee"><div class="mq" data-dir="-1"></div></div>
-<div class="marquee alt"><div class="mq" data-dir="1"></div></div>
 
 <section id="projects"><div class="wrap">
   <div class="fp-head">
@@ -579,9 +571,6 @@ $('copy').onclick=()=>{const v=$('email').textContent;(navigator.clipboard?navig
 // split hero letters
 document.querySelectorAll('[data-split]').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>c===' '?' ':`<span class="ch">${esc(c)}</span>`).join('')});
 
-// marquee content
-const MQ=['ಕನ್ನಡ','<span class="o">Kannada ≠ Canada</span>','हिंदी','<span class="o">Hinglish</span>','Kanglish','<span class="o">3 crore 40 lakh</span>','Vande Bharat','<span class="o">Basavanagudi</span>'];
-document.querySelectorAll('.mq').forEach((m,i)=>{const s=(i?MQ.slice().reverse():MQ).map(x=>`<span>${x}</span><span>✱</span>`).join('');m.innerHTML=s+s});
 
 // typing card
 (function(){const el=$('typed'),head='Sarvam and Gemini both support ';
@@ -841,9 +830,6 @@ if(!G){loader.remove()}else{
   gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
   gsap.to('#ascii',{yPercent:8,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  // marquees drift and skew with scroll speed
-  document.querySelectorAll('.mq').forEach(m=>{const dir=+m.dataset.dir;const tw=gsap.to(m,{xPercent:-50*(dir<0?1:-1),duration:22,ease:'none',repeat:-1});if(dir>0)gsap.set(m,{xPercent:-50});
-    ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();tw.timeScale(1+Math.min(Math.abs(v)/400,6));gsap.to(m,{skewX:gsap.utils.clamp(-12,12,v/-160),duration:.4,overwrite:'auto'})}})});
   // headings
   gsap.utils.toArray('.rv').forEach(h=>gsap.from(h,{yPercent:30,opacity:0,filter:'blur(18px)',letterSpacing:'.08em',duration:1.4,ease:'expo.out',clearProps:'filter,letterSpacing',scrollTrigger:{trigger:h,start:'top 88%'}}));
   gsap.utils.toArray('.rvp, .panel').forEach(p=>gsap.from(p,{y:50,opacity:.2,duration:.9,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 92%'}}));
